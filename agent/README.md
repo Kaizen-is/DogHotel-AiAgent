@@ -25,6 +25,19 @@ Copy `.env.example` to `.env` and put the LLM API key after `OPENAIKEY=`. The `.
 Double-click **`run.bat`**. It starts the app and opens **http://localhost:8765** in the browser.
 (Or by hand: `.venv\Scripts\python -m uvicorn server:app --port 8765`.)
 
+## Streamlit version (online, on Streamlit Community Cloud)
+
+`streamlit_app.py` is the same agent with screens built in Streamlit, so it can run on Streamlit Community Cloud.
+It uses the same rules, tools and history as the web page above.
+
+- On your computer: `.venv\Scripts\python -m streamlit run streamlit_app.py`
+- On share.streamlit.io: **Create app** → repository `Kaizen-is/DogHotel-AiAgent`, branch `main`,
+  main file path **`agent/streamlit_app.py`**. In **Advanced settings** choose Python 3.13 and paste the key into
+  **Secrets** as `OPENAIKEY = "..."`. Deploy.
+
+Without the key the app still opens and the quick release check works; the AI checks show a message instead.
+Anyone with the app's link can run the AI checks on your key. The history resets when the app restarts.
+
 ## Data
 
 On the **Overview** page:
